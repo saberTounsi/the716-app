@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "The 716",
+    "slug": "the716",
+    "scheme": "the716",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "tn.the716.app"
+    },
+    "android": {
+      "package": "tn.the716.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1C1A17"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-asset",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

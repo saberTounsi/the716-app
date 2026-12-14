@@ -1,0 +1,60 @@
+# Construit un APK Android installable à chaque push sur main.
+# Téléchargement : onglet « Releases » du dépôt (ou « Actions » → dernier run → Artifacts).
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Clé « publishable » : publique par conception (protégée par les règles RLS).
+  EXPO_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://czkbeagvljejshwevggn.supabase.co' }}
+  EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_ZZy9QJ1fXP49LbV7-ILp3w_dK8Da3Hc' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: npm ci
+
+      - name: Générer le projet Android natif
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Compiler l'APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Renommer
+        run: cp android/app/build/outputs/apk/release/app-release.apk the716-${{ github.run_number }}.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the716-apk
+          path: the716-${{ github.run_number }}.apk
+
+      - name: Publier dans « Releases »
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: The 716 — build ${{ github.run_number }}
+          body: APK Android de test. Sur le téléphone, autoriser l'installation depuis cette source.
+          files: the716-${{ github.run_number }}.apk
