@@ -1,0 +1,23 @@
+# Vérifie un APK publié (signature, manifeste, ABI). Lancement manuel.
+name: Verify APK
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag de la release (ex. build-1)
+        required: true
+        default: build-1
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Télécharger l'APK
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download "${{ inputs.tag }}" -R "${{ github.repository }}" -p "*.apk" -O app.apk
+      - name: Analyser
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          echo "== apksigner =="; $BT/apksigner verify --verbose --print-certs app.apk || true
+          echo "== zipalign =="; $BT/zipalign -c -P 16 -v 4 app.apk | tail -3 || true
+          echo "== manifeste =="; $BT/aapt2 dump badging app.apk | grep -E "package:|sdkVersion|targetSdk|native-code|testOnly|debuggable" || true
+          echo "== xml =="; $BT/aapt2 dump xmltree app.apk --file AndroidManifest.xml | grep -iE "testOnly|extractNativeLibs|minSdk" || true
