@@ -15,7 +15,7 @@ export default function Menu() {
   const sections = useMemo(() => {
     const n = q.trim().toLowerCase();
     return MENU.map((c) => ({
-      id: c.id, title: `${c.emoji}  ${c.name}`,
+      id: c.id, emoji: c.emoji, name: c.name, title: `${c.emoji}  ${c.name}`,
       data: n ? c.items.filter((i) => (i.name + ' ' + i.description).toLowerCase().includes(n)) : c.items,
     })).filter((s) => s.data.length);
   }, [q, MENU]);
@@ -41,7 +41,8 @@ export default function Menu() {
         style={{ flexGrow: 0 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 8 }}
         renderItem={({ item }) => (
           <Pressable onPress={() => jump(item.id)} style={[styles.tab, activeCat === item.id && styles.tabActive]}>
-            <Text style={[styles.tabTxt, activeCat === item.id && { color: '#fff' }]}>{item.title}</Text>
+            <Text maxFontSizeMultiplier={1.2} style={styles.tabEmoji}>{item.emoji}</Text>
+            <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={[styles.tabTxt, activeCat === item.id && { color: '#fff' }]}>{item.name}</Text>
           </Pressable>
         )}
       />
@@ -87,9 +88,10 @@ export default function Menu() {
 
 const styles = StyleSheet.create({
   search: { flexDirection: 'row', alignItems: 'center', margin: 16, marginBottom: 10, paddingHorizontal: 14, height: 46, backgroundColor: colors.card, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
-  tab: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.pill, backgroundColor: colors.card, marginRight: 8, borderWidth: 1, borderColor: colors.border },
+  tab: { flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.card, marginRight: 8, borderWidth: 1, borderColor: colors.border },
+  tabEmoji: { fontSize: 15, lineHeight: 20, marginRight: 6, includeFontPadding: false },
   tabActive: { backgroundColor: colors.dark, borderColor: colors.dark },
-  tabTxt: { fontWeight: '600', fontSize: 13 },
+  tabTxt: { fontWeight: '600', fontSize: 14, lineHeight: 20, includeFontPadding: false, textAlignVertical: 'center' },
   header: { fontSize: 18, fontWeight: '900', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: colors.bg },
   item: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 16, marginBottom: 10, padding: 14, backgroundColor: colors.card, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
   name: { fontWeight: '800', fontSize: 15 },

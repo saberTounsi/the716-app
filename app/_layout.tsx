@@ -1,3 +1,5 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, Text, View } from 'react-native';
@@ -7,7 +9,9 @@ import { colors } from '../src/theme';
 
 function Root() {
   const { ready, configured } = useApp();
-  if (!ready) {
+  // Charge la police d'icônes avant d'afficher l'app (sinon icônes vides sur certains Android)
+  const [fontsLoaded, fontError] = useFonts(Ionicons.font);
+  if (!ready || (!fontsLoaded && !fontError)) {
     return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.dark }}><ActivityIndicator color={colors.gold} /></View>;
   }
   if (!configured) {

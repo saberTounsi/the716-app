@@ -30,7 +30,7 @@ export function Chip({ label, active, onPress, disabled }: { label: string; acti
       disabled={disabled}
       style={[styles.chip, active && { backgroundColor: colors.dark, borderColor: colors.dark }, disabled && { opacity: 0.35 }]}
     >
-      <Text style={[styles.chipText, active && { color: '#fff' }, disabled && { textDecorationLine: 'line-through' }]}>{label}</Text>
+      <Text maxFontSizeMultiplier={1.3} numberOfLines={1} style={[styles.chipText, active && { color: '#fff' }, disabled && { textDecorationLine: 'line-through' }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   btn: { height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
   btnText: { fontSize: 16, fontWeight: '700' },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, marginRight: 8 },
-  chipText: { fontSize: 14, fontWeight: '600', color: colors.text },
+  chipText: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: colors.text, includeFontPadding: false },
   label: { fontSize: 13, fontWeight: '600', color: colors.muted, marginBottom: 6 },
   input: { height: 50, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, paddingHorizontal: 14, fontSize: 16, color: colors.text },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: 16, borderWidth: 1, borderColor: colors.border },
