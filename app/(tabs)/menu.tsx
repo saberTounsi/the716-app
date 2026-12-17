@@ -69,7 +69,9 @@ export default function Menu() {
               </View>
             </View>
             <Pressable hitSlop={10} style={styles.add} onPress={() => addToCart(item.id, 1)}>
-              <Ionicons name="add" size={22} color="#fff" />
+              {/* « + » dessiné en vues : ne dépend d'aucune police */}
+              <View style={styles.plusH} />
+              <View style={styles.plusV} />
             </Pressable>
           </Pressable>
         )}
@@ -99,6 +101,8 @@ const styles = StyleSheet.create({
   price: { fontWeight: '800' },
   old: { color: colors.muted, textDecorationLine: 'line-through', marginLeft: 8, fontSize: 12 },
   add: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.dark, alignItems: 'center', justifyContent: 'center' },
+  plusH: { position: 'absolute', width: 16, height: 2.5, borderRadius: 2, backgroundColor: '#fff' },
+  plusV: { position: 'absolute', width: 2.5, height: 16, borderRadius: 2, backgroundColor: '#fff' },
   cartBar: { position: 'absolute', left: 16, right: 16, bottom: 16, height: 58, borderRadius: radius.pill, backgroundColor: colors.dark, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingRight: 22 },
   cartCount: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
 });
